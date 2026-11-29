@@ -57,8 +57,10 @@ class Settings(ConfigBase):
     USE_SQLITE: bool = False
     SQLITE_URL: str = 'sqlite+aiosqlite:///db.sqlite3'
     HOST: str = '0.0.0.0'
-    PORT: int = 8000
+    PORT: int = 80
     ADMIN_CHAT_ID: int
+    ADMIN_USERNAME: str = 'admin'
+    ADMIN_PASSWORD: SecretStr = 'admin'
     PAINT_WEB_APP_URL: str
     TIME_ZONE: str = 'UTC'
     TOXICITY_ANALYZER: ToxicityAnalyzerSettings = Field(default_factory=ToxicityAnalyzerSettings)

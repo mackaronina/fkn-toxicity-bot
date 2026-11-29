@@ -9,6 +9,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.admin import setup_admin
 from app.api import webhook, paint
 from app.commands import set_commands
 from app.config import SETTINGS, BASE_DIR
@@ -19,8 +20,6 @@ from app.utils.jobs import job_day
 
 async def main() -> None:
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
-
-    await create_tables()
 
     bot = Bot(token=SETTINGS.BOT_TOKEN.get_secret_value(),
               default=DefaultBotProperties(parse_mode=ParseMode.HTML, link_preview_is_disabled=True))
@@ -35,6 +34,9 @@ async def main() -> None:
     app.include_router(paint.router)
     app.state.bot = bot
     app.state.dp = dp
+
+    await create_tables()
+    setup_admin(app)
 
     scheduler = AsyncIOScheduler(timezone=SETTINGS.TIME_ZONE)
     scheduler.add_job(job_day, 'cron', (bot,), hour=1, minute=1)

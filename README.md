@@ -15,6 +15,7 @@ web app for drawing and several funny commands for processing user avatars. Try 
 * Simple web app for drawing
 * Generating GIFs and stickers with user avatars
 * Sending GIFs when users exit and enter the chat
+* Admin panel for database management
 
 ### Used technology
 
@@ -32,5 +33,8 @@ web app for drawing and several funny commands for processing user avatars. Try 
 * Edit file `example.env` and fill it with your data including the data for connecting to the database, then rename it
   to `.env`. This file contains all the bot settings
 * Run docker container with commands:  
-  `docker build -t <image_name> .`  
-  `docker run <image_name>`
+  `docker build -t image .`  
+  `docker run -p 80:8000 image`
+
+Replace 8000 with your port if you are using a different port. After this, the admin panel will be available
+at http://localhost:8000/admin

@@ -1,5 +1,6 @@
 beautifulsoup4==4.12.2
-fastapi==0.115.12
+fastapi==0.165.0
+sqladmin==0.32.0
 uvicorn==0.34.2
 aiogram==3.20.0.post0
 APScheduler==3.11.0

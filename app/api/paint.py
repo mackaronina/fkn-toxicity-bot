@@ -40,4 +40,4 @@ async def get_picture(file_id: str, bot: CurrentBot) -> StreamingResponse:
 
 @router.get('/')
 async def get_paint_page(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse(name='paint.html', context={'request': request})
+    return templates.TemplateResponse(name='paint.html', request=request)
