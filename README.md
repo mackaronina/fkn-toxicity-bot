@@ -34,7 +34,7 @@ web app for drawing and several funny commands for processing user avatars. Try 
   to `.env`. This file contains all the bot settings
 * Run docker container with commands:  
   `docker build -t image .`  
-  `docker run -p 80:8000 image`
+  `docker run -p 8080:80 image`
 
-Replace 8000 with your port if you are using a different port. After this, the admin panel will be available
+Replace 8080 with your port if you are using a different port. After this, the admin panel will be available
 at http://localhost:8000/admin
